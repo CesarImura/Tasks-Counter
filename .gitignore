@@ -12,3 +12,6 @@ tsconfig.tsbuildinfo
 
 # Files Claude moved here instead of deleting (the bridge can't delete).
 _to_delete/
+
+# Artefacts of the read-only mount (files that were replaced while open).
+.fuse_hidden*

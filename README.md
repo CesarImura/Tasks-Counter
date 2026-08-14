@@ -8,7 +8,7 @@ Built with Next.js and Supabase. Free to run at your size.
 
 ## What works right now
 
-- **Magic-link sign-in** — no passwords for anyone to create or forget
+- **Email + password sign-in** — sign-up is gated by a shared team code, and no email is ever sent (see `LOGIN.md`). A one-time email link is kept as a forgotten-password fallback
 - **Logging** — title, client, category, S/M/L effort, notes, links, and a *Repeat my previous day* button. Only finished work gets logged, so there is no status field: an entry existing *is* the completion record
 - **Dashboard** — any date range (presets or custom), a hero total, output-over-time trend, and ranked bars for client / category / designer. Every bar is a link that filters the whole view. Below it, a **changelog** grouped by client and date, with a per-client Copy button
 - **Day view** — grouped by designer or by client
@@ -57,6 +57,8 @@ npm run dev
 Open <http://localhost:3000>, enter your email, click the link in your inbox.
 
 `.env.local` already has your project URL and publishable key. Both are meant to be public — the row-level security rules are what actually protect the data.
+
+> Also switch **Confirm email OFF** under Authentication → Sign In / Providers → Email, and add `SIGNUP_CODE` to `.env.local`. See `LOGIN.md` — sign-up does not work without both.
 
 ### 4. Claim admin
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getMe, countAdmins } from "@/lib/queries";
 import { NavLink } from "@/components/NavLink";
@@ -36,9 +37,12 @@ export default async function AppLayout({
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
-            <span className="hidden text-sm text-muted sm:inline">
+            <Link
+              href="/account"
+              className="hidden rounded-lg px-2.5 py-1.5 text-sm text-muted transition hover:bg-slate-100 hover:text-ink sm:inline"
+            >
               {me.name || me.email}
-            </span>
+            </Link>
             <form action="/auth/signout" method="post">
               <button
                 type="submit"
