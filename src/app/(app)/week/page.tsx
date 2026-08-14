@@ -78,10 +78,12 @@ export default async function WeekPage({
 
       <FilterBar taxonomy={taxonomy}>
         <ReportExport
-          periodLabel={`Week ${label}`}
-          entries={entries}
+          initialFrom={from}
+          initialTo={to}
+          initialEntries={entries}
+          filters={filters}
           filterNote={describeFilters(filters, taxonomy)}
-          defaultGroupBy={rowsBy}
+          defaultGroupBy={rowsBy === "designer" ? "designer" : "client"}
         />
       </FilterBar>
 

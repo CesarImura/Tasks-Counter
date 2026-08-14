@@ -54,15 +54,14 @@ function tally(entries: Entry[], pick: (e: Entry) => string) {
   );
 }
 
+/** A task line carries the task and the dimensions that are NOT already the
+ *  heading — never the person who did it, never effort, never a date. The
+ *  period is stated once in the title; repeating it on every line is noise. */
 function entryLine(entry: Entry, by: ReportGroupBy): string {
   const parts: string[] = [entry.title];
 
-  // Skip whatever dimension is already the heading — no point repeating it.
   if (by !== "client" && entry.client) parts.push(entry.client.name);
   if (by !== "category" && entry.category) parts.push(entry.category.name);
-  if (by !== "designer" && entry.user)
-    parts.push(entry.user.name || entry.user.email);
-  if (entry.effort) parts.push(entry.effort.name);
 
   return `- ${parts.join(" · ")}`;
 }
@@ -83,17 +82,7 @@ export function buildReport({
   const lines: string[] = [];
 
   lines.push(bold(`Completed — ${periodLabel}`));
-
-  const totalWeight = entries.reduce(
-    (sum, e) => sum + Number(e.effort?.weight ?? 0),
-    0,
-  );
-
-  const headline = [
-    `${entries.length} ${entries.length === 1 ? "task" : "tasks"}`,
-  ];
-  if (totalWeight > 0) headline.push(`effort ${totalWeight}`);
-  lines.push(headline.join(" · "));
+  lines.push(`${entries.length} ${entries.length === 1 ? "task" : "tasks"}`);
 
   if (filterNote) lines.push(`Filtered: ${filterNote}`);
 
@@ -118,7 +107,8 @@ export function buildReport({
     for (const [name, rows] of ordered) {
       lines.push("");
       lines.push(`${bold(name)} (${rows.length})`);
-      // Oldest first inside a group reads like a diary of the period.
+      // Oldest first inside a group, so a long list still reads in order
+      // even though the dates themselves are not printed.
       const sorted = [...rows].sort((a, b) =>
         a.work_date.localeCompare(b.work_date),
       );
@@ -139,31 +129,19 @@ export function buildReport({
       for (const [name, n] of categories) lines.push(`- ${name}: ${n}`);
     }
 
-    if (groupBy !== "designer") {
-      const designers = tally(
-        entries,
-        (e) => e.user?.name || e.user?.email || "Unknown",
-      );
+    if (groupBy !== "client") {
+      const clients = tally(entries, (e) => e.client?.name ?? "Unknown client");
       lines.push("");
-      lines.push(bold("By designer"));
-      for (const [name, n] of designers) lines.push(`- ${name}: ${n}`);
+      lines.push(bold("By client"));
+      for (const [name, n] of clients) lines.push(`- ${name}: ${n}`);
     }
-  }
-
-  const missingEffort = entries.filter((e) => !e.effort).length;
-  if (totalWeight > 0 && missingEffort > 0) {
-    lines.push("");
-    lines.push(
-      `Note: ${missingEffort} of ${entries.length} tasks have no effort set, so the effort total understates the work.`,
-    );
   }
 
   return lines.join("\n");
 }
 
-/** A single client's changelog: dated sections, newest first. This is the shape
- *  you paste into a client thread, so it leads with the date rather than the
- *  client name that everyone in the thread already knows. */
+/** A single client's changelog. Dates stay here — a changelog is the one place
+ *  "when" is the point — but the designer and the effort do not. */
 export function buildChangelog({
   clientName,
   periodLabel,
@@ -197,7 +175,6 @@ export function buildChangelog({
     for (const e of byDate.get(date)!) {
       const parts = [e.title];
       if (e.category) parts.push(e.category.name);
-      if (e.user) parts.push(e.user.name || e.user.email);
       lines.push(`- ${parts.join(" · ")}`);
     }
   }

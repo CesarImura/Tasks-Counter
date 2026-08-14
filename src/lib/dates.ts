@@ -97,6 +97,43 @@ export function formatWeekday(iso: string): string {
   }).format(parse(iso));
 }
 
+export function startOfYear(iso: string): string {
+  return `${iso.slice(0, 4)}-01-01`;
+}
+
+export function endOfYear(iso: string): string {
+  return `${iso.slice(0, 4)}-12-31`;
+}
+
+export function formatDayWithYear(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parse(iso));
+}
+
+/** Names the range the way a person would: a single day, a whole month, a
+ *  whole year, or an explicit span. This is what the report headline uses,
+ *  so "August 2026" reads as a monthly report without anyone labelling it. */
+export function describeRange(from: string, to: string): string {
+  if (from === to) return formatDayWithYear(from);
+
+  if (from === startOfYear(from) && to === endOfYear(from)) {
+    return from.slice(0, 4);
+  }
+
+  if (from === startOfMonth(from) && to === endOfMonth(from)) {
+    return formatMonth(from);
+  }
+
+  const sameYear = from.slice(0, 4) === to.slice(0, 4);
+  return sameYear
+    ? `${formatDay(from)} – ${formatDayWithYear(to)}`
+    : `${formatDayWithYear(from)} – ${formatDayWithYear(to)}`;
+}
+
 export function formatMonth(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", {
     month: "long",

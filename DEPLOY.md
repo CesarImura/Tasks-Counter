@@ -30,14 +30,18 @@ If it asks for a password, GitHub wants a **personal access token**, not your ac
 
 1. <https://vercel.com/new> → **Import** the `tasks-counter` repo.
 2. Framework preset: **Next.js** (detected automatically). Leave root directory and build settings alone.
-3. Before clicking Deploy, open **Environment Variables** and add these two, exactly as they appear in your `.env.local`:
+3. Before clicking Deploy, open **Environment Variables** and add all four, exactly as they appear in your `.env.local`:
 
    | Name | Value |
    |---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | `https://vscehwbwfjzxgmcytxzm.supabase.co` |
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `sb_publishable_…` (copy from `.env.local`) |
+   | `SIGNUP_CODE` | `YUNICORN` |
+   | `SUPABASE_SERVICE_ROLE_KEY` | the long `eyJ…` secret (copy from `.env.local`) — tick **Sensitive** |
 
-   Apply both to **Production, Preview and Development**.
+   Apply all four to **Production, Preview and Development**.
+
+   The last two must NOT have a `NEXT_PUBLIC_` prefix. That prefix is what tells Next.js to bake a value into the browser bundle — on the service role key it would publish a credential that bypasses every security rule in your database.
 
    `.env.local` is deliberately not in git — that's why Vercel needs them typed in.
 

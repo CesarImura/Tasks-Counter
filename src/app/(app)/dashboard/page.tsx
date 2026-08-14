@@ -134,8 +134,10 @@ export default async function DashboardPage({
 
       <FilterBar taxonomy={taxonomy}>
         <ReportExport
-          periodLabel={periodLabel}
-          entries={entries}
+          initialFrom={from}
+          initialTo={to}
+          initialEntries={entries}
+          filters={filters}
           filterNote={describeFilters(filters, taxonomy)}
         />
       </FilterBar>

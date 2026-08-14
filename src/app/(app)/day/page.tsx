@@ -67,10 +67,12 @@ export default async function DayPage({
 
       <FilterBar taxonomy={taxonomy}>
         <ReportExport
-          periodLabel={formatFullDay(date)}
-          entries={entries}
+          initialFrom={date}
+          initialTo={date}
+          initialEntries={entries}
+          filters={filters}
           filterNote={describeFilters(filters, taxonomy)}
-          defaultGroupBy={groupBy}
+          defaultGroupBy={groupBy === "designer" ? "designer" : "client"}
         />
       </FilterBar>
 

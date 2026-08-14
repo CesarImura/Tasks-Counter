@@ -61,8 +61,10 @@ export default async function MonthPage({
 
       <FilterBar taxonomy={taxonomy}>
         <ReportExport
-          periodLabel={formatMonth(anchor)}
-          entries={entries}
+          initialFrom={from}
+          initialTo={to}
+          initialEntries={entries}
+          filters={filters}
           filterNote={describeFilters(filters, taxonomy)}
         />
       </FilterBar>
